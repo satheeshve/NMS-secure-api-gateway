@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NMS Secure API Gateway - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <!-- Animated shapes -->
+        <div class="login-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+        
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo-container">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1>NMS Secure Gateway</h1>
+                <p>Network Management System - Northbound Interface</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i> Username
+                    </label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                
+                <div id="loginError" class="error-message"></div>
+            </form>
+            
+            <div class="credentials-hint">
+                <p><strong>Demo Credentials:</strong></p>
+                <div class="credentials-list">
+                    <div><i class="fas fa-user-shield"></i> <strong>Admin:</strong> admin / admin123</div>
+                    <div><i class="fas fa-user-cog"></i> <strong>Operator:</strong> operator / operator123</div>
+                    <div><i class="fas fa-user"></i> <strong>Viewer:</strong> viewer / viewer123</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardScreen" class="screen">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-network-wired"></i>
+                    <span>NMS Gateway</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <h2>Secure API Gateway Dashboard</h2>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="currentUser">User</span>
+                    <span class="user-role" id="currentRole">Role</span>
+                </div>
+                <button id="logoutBtn" class="btn btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+            <!-- Navigation Tabs -->
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="overview">
+                    <i class="fas fa-chart-line"></i> Overview
+                </button>
+                <button class="tab-btn" data-tab="alarms">
+                    <i class="fas fa-exclamation-triangle"></i> Alarms
+                    <span class="badge" id="alarmBadge">0</span>
+                </button>
+                <button class="tab-btn" data-tab="devices">
+                    <i class="fas fa-server"></i> Devices
+                </button>
+                <button class="tab-btn" data-tab="config">
+                    <i class="fas fa-cog"></i> Configuration
+                </button>
+                <button class="tab-btn" data-tab="api">
+                    <i class="fas fa-code"></i> API Tester
+                </button>
+                <button class="tab-btn" data-tab="logs">
+                    <i class="fas fa-file-alt"></i> Activity Logs
+                </button>
+            </nav>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Overview Tab -->
+                <div id="overview" class="tab-pane active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="networkStatus">Loading...</h3>
+                                <p>Network Status</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalDevices">0</h3>
+                                <p>Total Devices</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="activeLinks">0</h3>
+                                <p>Active Links</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="activeFaults">0</h3>
+                                <p>Active Faults</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3><i class="fas fa-tachometer-alt"></i> Performance Metrics</h3>
+                            <div class="performance-metrics">
+                                <div class="metric">
+                                    <div class="metric-label">Bandwidth Utilization</div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="bandwidthProgress" style="width: 0%"></div>
+                                    </div>
+                                    <div class="metric-value" id="bandwidthValue">0%</div>
+                                </div>
+                                
+                                <div class="metric">
+                                    <div class="metric-label">Network Uptime</div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="uptimeProgress" style="width: 0%"></div>
+                                    </div>
+                                    <div class="metric-value" id="uptimeValue">0%</div>
+                                </div>
+                                
+                                <div class="metric">
+                                    <div class="metric-label">Throughput</div>
+                                    <div class="metric-value large" id="throughputValue">0 Mbps</div>
+                                </div>
+                                
+                                <div class="metric">
+                                    <div class="metric-label">Latency</div>
+                                    <div class="metric-value large" id="latencyValue">0 ms</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3><i class="fas fa-chart-bar"></i> API Gateway Statistics</h3>
+                            <div class="api-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    <div>
+                                        <div class="stat-label">Total Requests</div>
+                                        <div class="stat-number" id="totalRequests">0</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-item">
+                                    <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                                    <div>
+                                        <div class="stat-label">Successful</div>
+                                        <div class="stat-number" id="successRequests">0</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-item">
+                                    <i class="fas fa-times-circle" style="color: #ef4444;"></i>
+                                    <div>
+                                        <div class="stat-label">Failed</div>
+                                        <div class="stat-number" id="failedRequests">0</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-item">
+                                    <i class="fas fa-shield-alt" style="color: #f59e0b;"></i>
+                                    <div>
+                                        <div class="stat-label">Unauthorized</div>
+                                        <div class="stat-number" id="unauthorizedRequests">0</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alarms Tab -->
+                <div id="alarms" class="tab-pane">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-bell"></i> Network Alarms</h3>
+                            <div class="filter-buttons">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="critical">Critical</button>
+                                <button class="filter-btn" data-filter="warning">Warning</button>
+                                <button class="filter-btn" data-filter="info">Info</button>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+                            <div id="alarmsContainer" class="alarms-list">
+                                <div class="loading">Loading alarms...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Devices Tab -->
+                <div id="devices" class="tab-pane">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-network-wired"></i> Network Devices</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div id="devicesContainer" class="devices-grid">
+                                <div class="loading">Loading devices...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configuration Tab -->
+                <div id="config" class="tab-pane">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-sliders-h"></i> NMS Configuration</h3>
+                            <button id="saveConfigBtn" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Configuration
+                            </button>
+                        </div>
+                        <div class="panel-body">
+                            <form id="configForm" class="config-form">
+                                <div class="config-grid">
+                                    <div class="config-item">
+                                        <label class="switch-label">
+                                            <span>SNMP Enabled</span>
+                                            <label class="switch">
+                                                <input type="checkbox" id="snmpEnabled">
+                                                <span class="slider"></span>
+                                            </label>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="config-item">
+                                        <label class="switch-label">
+                                            <span>Backup Enabled</span>
+                                            <label class="switch">
+                                                <input type="checkbox" id="backupEnabled">
+                                                <span class="slider"></span>
+                                            </label>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="config-item">
+                                        <label>Monitoring Interval (seconds)</label>
+                                        <input type="number" id="monitoringInterval" min="10" max="300">
+                                    </div>
+                                    
+                                    <div class="config-item">
+                                        <label>Alert Threshold (%)</label>
+                                        <input type="number" id="alertThreshold" min="0" max="100">
+                                    </div>
+                                    
+                                    <div class="config-item full-width">
+                                        <label>Syslog Server</label>
+                                        <input type="text" id="syslogServer" placeholder="192.168.1.100">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Tester Tab -->
+                <div id="api" class="tab-pane">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-terminal"></i> API Endpoint Tester</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="api-tester">
+                                <div class="api-request">
+                                    <div class="request-config">
+                                        <select id="apiMethod" class="method-select">
+                                            <option value="GET">GET</option>
+                                            <option value="POST">POST</option>
+                                            <option value="PUT">PUT</option>
+                                            <option value="DELETE">DELETE</option>
+                                        </select>
+                                        
+                                        <input type="text" id="apiEndpoint" placeholder="/api/nms/status" class="endpoint-input">
+                                        
+                                        <button id="sendRequestBtn" class="btn btn-primary">
+                                            <i class="fas fa-paper-plane"></i> Send Request
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="request-body">
+                                        <label>Request Body (JSON)</label>
+                                        <textarea id="apiRequestBody" placeholder='{"key": "value"}'></textarea>
+                                    </div>
+                                </div>
+                                
+                                <div class="api-response">
+                                    <div class="response-header">
+                                        <span>Response</span>
+                                        <span id="responseStatus" class="status-badge"></span>
+                                    </div>
+                                    <pre id="apiResponse" class="response-body">Send a request to see the response...</pre>
+                                </div>
+                            </div>
+                            
+                            <div class="quick-endpoints">
+                                <h4>Quick Endpoints:</h4>
+                                <div class="endpoint-buttons">
+                                    <button class="endpoint-btn" data-method="GET" data-endpoint="/api/nms/status">
+                                        <i class="fas fa-heartbeat"></i> Network Status
+                                    </button>
+                                    <button class="endpoint-btn" data-method="GET" data-endpoint="/api/nms/alarms">
+                                        <i class="fas fa-bell"></i> Get Alarms
+                                    </button>
+                                    <button class="endpoint-btn" data-method="GET" data-endpoint="/api/nms/devices">
+                                        <i class="fas fa-server"></i> Get Devices
+                                    </button>
+                                    <button class="endpoint-btn" data-method="GET" data-endpoint="/api/nms/config">
+                                        <i class="fas fa-cog"></i> Get Config
+                                    </button>
+                                    <button class="endpoint-btn" data-method="GET" data-endpoint="/api/nms/performance">
+                                        <i class="fas fa-chart-line"></i> Performance
+                                    </button>
+                                    <button class="endpoint-btn" data-method="GET" data-endpoint="/api/nms/stats">
+                                        <i class="fas fa-chart-bar"></i> Statistics
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logs Tab -->
+                <div id="logs" class="tab-pane">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-history"></i> Activity Logs</h3>
+                            <button id="clearLogsBtn" class="btn btn-secondary">
+                                <i class="fas fa-trash"></i> Clear Logs
+                            </button>
+                        </div>
+                        <div class="panel-body">
+                            <div id="logsContainer" class="logs-list">
+                                <div class="log-entry info">
+                                    <span class="log-time">${new Date().toLocaleTimeString()}</span>
+                                    <span class="log-message">Dashboard initialized successfully</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <span>🛰️ Secure API Gateway for NMS Northbound Interfaces v1.0.0</span>
+                <span>Last Updated: <span id="lastUpdate">Never</span></span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
