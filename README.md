@@ -157,7 +157,7 @@ This project serves as a centralized gateway that:
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/nms-secure-api-gateway.git
+git clone https://github.com/satheeshve/NMS-secure-api-gateway
 cd nms-secure-api-gateway
 ```
 
@@ -187,35 +187,37 @@ pip list         # Verify Flask, PyJWT, Flask-CORS are installed
 
 ## 🚀 Quick Start
 
-### Method 1: Using Batch Files (Windows - Easiest)
+### Step 1: Start the Backend Server
 
-1. **Start the Backend Server**
-   ```bash
-   start_server.bat
-   ```
+**Windows:**
+```bash
+cd backend
+python app.py
+```
 
-2. **Open the Dashboard**
-   ```bash
-   open_dashboard.bat
-   ```
+**Linux/Mac:**
+```bash
+cd backend
+python3 app.py
+```
 
-3. **Login** with demo credentials:
-   - **Admin:** `admin` / `admin123`
-   - **Operator:** `operator` / `oper123`
-   - **Viewer:** `viewer` / `view123`
+Server runs on `http://localhost:5000`
 
-### Method 2: Manual Start
+### Step 2: Open the Dashboard
 
-1. **Start Backend Server**
-   ```bash
-   cd backend
-   python app.py
-   ```
-   Server runs on `http://localhost:5000`
+**Option A: Direct File Access**
+- Open `frontend/index.html` in your web browser
+- Double-click the file or right-click → Open With → Browser
 
-2. **Open Frontend**
-   - Navigate to `frontend/index.html` in your browser
-   - Or use: `http://localhost:5000` if served via Flask
+**Option B: Via URL** (if serving through Flask)
+- Navigate to `http://localhost:5000` in your browser
+
+### Step 3: Login
+
+Use these **demo credentials**:
+- **Admin:** `admin` / `admin123` (Full access)
+- **Operator:** `operator` / `oper123` (Limited access)
+- **Viewer:** `viewer` / `view123` (Read-only)
 
 ---
 
@@ -603,11 +605,11 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## 📞 Contact
 
-**Project Maintainer:** [Your Name]
+**Project Maintainer:** [Satheesh V E]
 
-- 📧 Email: your.email@example.com
-- 🐙 GitHub: [@yourusername](https://github.com/yourusername)
-- 💼 LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
+- 📧 Email: satheeshve24@gmail.com
+- 🐙 GitHub: [@satheeshve](https://github.com/satheeshve)
+- 💼 LinkedIn: [Satheesh V E](https://www.linkedin.com/in/satheesh-v-e-4aba49316/)
 
 ---
 
